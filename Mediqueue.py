@@ -3,7 +3,7 @@ import sqlite3
 import os
 
 app = Flask(__name__, template_folder='.')
-DB_NAME = 'mediqueue.db'
+DB_NAME = '/tmp/mediqueue.db' if os.environ.get('VERCEL') else 'mediqueue.db'
 
 def init_db():
     conn = sqlite3.connect(DB_NAME)
@@ -116,6 +116,7 @@ def delete_appointment(id):
     conn.close()
     return jsonify({'message': 'Appointment deleted'})
 
+init_db()
+
 if __name__ == '__main__':
-    init_db()
     app.run(host='0.0.0.0', port=8080, debug=False)
